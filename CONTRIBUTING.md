@@ -1,6 +1,6 @@
 # Contributing to SimuLancer
 
-Thanks for helping. This file says how to build and test SimuLancer, how a pull request should look, and where to find out why things are the way they are. For how the code fits together, read [Architecture](docs/architecture.md) first.
+Thanks for helping. This file says how to build and test SimuLancer, how a pull request should look, and where to find out why things are the way they are. For how the code fits together, read [Architecture](ARCHITECTURE.md) first.
 
 ## Build and test
 
@@ -23,6 +23,15 @@ uv run ruff check . && uv run ruff format --check .
 ```
 
 CI runs all of these, plus `simulancer validate` on every example. Run fmt and clippy before you push.
+
+The docs site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and published on every push to `main` that touches it. To see it locally:
+
+```sh
+pip install -r requirements-docs.txt
+mkdocs serve
+```
+
+`tests/ui/docs-screenshots.sh` retakes its screenshots.
 
 ### Tests you should know about
 

@@ -1,6 +1,6 @@
 # Architecture
 
-SimuLancer is one Rust workspace with three crates, a web app compiled into the binary, and plain files on disk. This page is the map: what lives where, how a model becomes results, and the rules that keep results reproducible.
+SimuLancer is one Rust workspace with three crates, a web app compiled into the binary, and plain files on disk. This file is the map, for whoever changes the code: what lives where, how a model becomes results, and the rules that keep results reproducible.
 
 ```text
 model.yaml ──> simulancer-model ──> Spec ──> simulancer-engine ──> results per replication
@@ -94,7 +94,7 @@ The binary: the command line, the server and everything around a run.
 | `access` | What each request takes: a project's Modeling page, its Simulation page, or managing it. |
 | `roles` | Modelers and deciders, from a header the reverse proxy sets. |
 | `guard` | Keeps other websites from using the server through someone's browser. |
-| `pages`, `docs_site` | The web pages, and this documentation at `/docs/`. |
+| `pages`, `docs_site` | The web pages, and the documentation at `/docs/`. |
 | `errors` | Answers that say what's wrong. |
 | `tests/` | Tests that drive the HTTP API in-process, by the same subjects. |
 
@@ -127,6 +127,6 @@ There's no database. Runs come back after a restart from their `run.json`; proje
 
 ## Where to start
 
-- A new **modeling feature** usually touches `raw` (the key), `build` (checks and conversion), `spec` and `sim` (the behavior), `measures` (what it reports), a case in `crates/engine/tests/`, and its page in the docs ([objects](objects/servers.md) or [definitions](definitions/resources.md)).
-- A new **result** touches `results/measures.rs`, maybe the report template, and [Results](results.md).
+- A new **modeling feature** usually touches `raw` (the key), `build` (checks and conversion), `spec` and `sim` (the behavior), `measures` (what it reports), a case in `crates/engine/tests/`, and its page in the docs ([objects](docs/objects/servers.md) or [definitions](docs/definitions/resources.md)).
+- A new **result** touches `results/measures.rs`, maybe the report template, and [Results](docs/results.md).
 - A new **page feature** touches `server.rs` (the route), the subject's file in `server/` and `web/`, with a browser test in `tests/ui/test_ui.py`.
