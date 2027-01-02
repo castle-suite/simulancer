@@ -29,36 +29,6 @@ Its ideas for designing a line went into SimuLancer itself, in the
 
 ## Contributing
 
-[`CONTRIBUTING.md`](https://github.com/castle-suite/SimuLancer/blob/main/CONTRIBUTING.md) has the details: tests, pull requests and where decisions are recorded. [Architecture](architecture.md) is the map of the code, and the [format specification](format.md) the reference for the files.
-
-Build and test with Cargo:
-
-```sh
-cargo test --workspace
-cargo run --release -- run examples/conveyor-line.yaml
-tests/ui/run.sh                # browser tests: the animation's replay, then the web pages (needs Firefox)
-```
-
-CI also runs `cargo fmt --all --check` and `cargo clippy --workspace --all-targets`, and
-validates every example model: run fmt and clippy before opening a pull request.
-
-Every example's results are pinned in `tests/pinned/`, and `cargo test` fails if a number
-moves. If your change is meant to move results, regenerate them and say so in the pull
-request:
-
-```sh
-UPDATE_PINNED=1 cargo test -p simulancer --test pinned
-```
-See [CONTRIBUTING.md](https://github.com/castle-suite/SimuLancer/blob/main/CONTRIBUTING.md) for
-how changes are made and where a new feature goes in the web pages.
-
-This site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). To
-preview it locally:
-
-```sh
-pip install -r requirements-docs.txt
-mkdocs serve
-```
-
-The screenshots are retaken by `tests/ui/docs-screenshots.sh`. The site publishes to GitHub
-Pages on every push to `main` that touches the docs.
+SimuLancer is open source, and contributions are welcome.
+[`CONTRIBUTING.md`](https://github.com/castle-suite/SimuLancer/blob/main/CONTRIBUTING.md) says how to
+report a problem, suggest a feature or change the code.

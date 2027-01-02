@@ -107,7 +107,6 @@ nav:
           - Checking a model: python/validation.md
           - Reference: python/reference.md
       - Format specification: format.md
-      - Architecture: architecture.md
   - Why SimuLancer:
       - why/index.md
       - Switching from Arena: why/arena.md
@@ -148,6 +147,7 @@ plugins:
   - redirects:
       redirect_maps:
         guides/vehicles.md: definitions/vehicles.md
+        architecture.md: https://github.com/castle-suite/SimuLancer/blob/main/ARCHITECTURE.md
 
 # In that copy, only the font subsets the pages use.
 hooks:
